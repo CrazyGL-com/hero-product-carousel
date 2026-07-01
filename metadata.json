@@ -1,0 +1,461 @@
+{
+  "name": "Product Carousel",
+  "slug": "product-carousel",
+  "version": 1,
+  "description": "A centred showcase carousel for transparent product PNGs \u2014 the active product sits front and large while the previous and next peek in from the sides, dimmed and scaled. Swipe, drag, arrows or dots; products swing into frame with captions that animate in.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "carousel",
+    "product",
+    "slider",
+    "png",
+    "transparent",
+    "coverflow",
+    "swipe",
+    "showcase"
+  ],
+  "category": "Product",
+  "featured": true,
+  "poster": "/images/heroes/product-carousel.png",
+  "install": {
+    "package": "@crazygl/hero-product-carousel"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": false,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": false,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Slides",
+        "fields": [
+          {
+            "id": "slideCount",
+            "label": "Slides",
+            "type": "slider",
+            "default": 4,
+            "min": 1,
+            "max": 6,
+            "step": 1
+          },
+          {
+            "id": "slide1Image",
+            "label": "Slide 1 PNG",
+            "type": "media",
+            "default": "https://crazygl.com/samples/product-vase.png"
+          },
+          {
+            "id": "slide1Eyebrow",
+            "label": "Slide 1 eyebrow",
+            "type": "text",
+            "default": "New"
+          },
+          {
+            "id": "slide1Heading",
+            "label": "Slide 1 heading",
+            "type": "text",
+            "default": "Helix Vase"
+          },
+          {
+            "id": "slide1Subtext",
+            "label": "Slide 1 subtext",
+            "type": "textarea",
+            "default": "A single continuous ribbon, cast in matte ceramic."
+          },
+          {
+            "id": "slide2Image",
+            "label": "Slide 2 PNG",
+            "type": "media",
+            "default": "https://crazygl.com/samples/product-lamp.png",
+            "showWhen": {
+              "slideCount": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide2Eyebrow",
+            "label": "Slide 2 eyebrow",
+            "type": "text",
+            "default": "Limited",
+            "showWhen": {
+              "slideCount": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide2Heading",
+            "label": "Slide 2 heading",
+            "type": "text",
+            "default": "Orbit Lamp",
+            "showWhen": {
+              "slideCount": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide2Subtext",
+            "label": "Slide 2 subtext",
+            "type": "textarea",
+            "default": "Warm diffused light from a floating ring.",
+            "showWhen": {
+              "slideCount": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide3Image",
+            "label": "Slide 3 PNG",
+            "type": "media",
+            "default": "https://crazygl.com/samples/product-headphones.png",
+            "showWhen": {
+              "slideCount": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide3Eyebrow",
+            "label": "Slide 3 eyebrow",
+            "type": "text",
+            "default": "Best seller",
+            "showWhen": {
+              "slideCount": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide3Heading",
+            "label": "Slide 3 heading",
+            "type": "text",
+            "default": "Aura Headphones",
+            "showWhen": {
+              "slideCount": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide3Subtext",
+            "label": "Slide 3 subtext",
+            "type": "textarea",
+            "default": "Studio sound, sculpted for all-day comfort.",
+            "showWhen": {
+              "slideCount": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide4Image",
+            "label": "Slide 4 PNG",
+            "type": "media",
+            "default": "https://crazygl.com/samples/product-chair.png",
+            "showWhen": {
+              "slideCount": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide4Eyebrow",
+            "label": "Slide 4 eyebrow",
+            "type": "text",
+            "default": "Featured",
+            "showWhen": {
+              "slideCount": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide4Heading",
+            "label": "Slide 4 heading",
+            "type": "text",
+            "default": "Lounge Chair",
+            "showWhen": {
+              "slideCount": [
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "id": "slide4Subtext",
+            "label": "Slide 4 subtext",
+            "type": "textarea",
+            "default": "Moulded curves that cradle you for hours.",
+            "showWhen": {
+              "slideCount": [
+                4,
+                5,
+                6
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "Layout",
+        "fields": [
+          {
+            "id": "spacing",
+            "label": "Horizontal spread",
+            "type": "slider",
+            "default": 100,
+            "min": 20,
+            "max": 200,
+            "step": 1,
+            "unit": "%",
+            "description": "How far the side products sit from the centre one."
+          },
+          {
+            "id": "sideScale",
+            "label": "Side scale",
+            "type": "slider",
+            "default": 0.66,
+            "min": 0.3,
+            "max": 1,
+            "step": 0.02
+          },
+          {
+            "id": "sideOpacity",
+            "label": "Side opacity",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          },
+          {
+            "id": "sideBlur",
+            "label": "Side blur",
+            "type": "slider",
+            "default": 2,
+            "min": 0,
+            "max": 12,
+            "step": 0.5,
+            "unit": "px"
+          },
+          {
+            "id": "pointerParallax",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "description": "How much the products drift with the cursor \u2014 the centre one drifts more than the dimmed sides."
+          },
+          {
+            "id": "tiltSides",
+            "label": "3D tilt sides",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "floor",
+            "label": "Floor shadow",
+            "type": "toggle",
+            "default": true
+          }
+        ]
+      },
+      {
+        "label": "Motion",
+        "fields": [
+          {
+            "id": "duration",
+            "label": "Duration",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0.2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "s"
+          },
+          {
+            "id": "easing",
+            "label": "Easing",
+            "type": "select",
+            "default": "expo",
+            "options": [
+              {
+                "label": "Expo",
+                "value": "expo"
+              },
+              {
+                "label": "Smooth",
+                "value": "smooth"
+              },
+              {
+                "label": "Back",
+                "value": "back"
+              },
+              {
+                "label": "Ease",
+                "value": "ease"
+              }
+            ]
+          },
+          {
+            "id": "textTransition",
+            "label": "Text transition",
+            "type": "select",
+            "default": "up",
+            "options": [
+              {
+                "label": "Fade",
+                "value": "fade"
+              },
+              {
+                "label": "Rise",
+                "value": "up"
+              },
+              {
+                "label": "Clip reveal",
+                "value": "clip"
+              },
+              {
+                "label": "Blur",
+                "value": "blur"
+              }
+            ]
+          },
+          {
+            "id": "autoplay",
+            "label": "Autoplay",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "interval",
+            "label": "Interval",
+            "type": "slider",
+            "default": 4.5,
+            "min": 2,
+            "max": 12,
+            "step": 0.5,
+            "unit": "s"
+          }
+        ]
+      },
+      {
+        "label": "Style",
+        "fields": [
+          {
+            "id": "bgTop",
+            "label": "Backdrop top",
+            "type": "color",
+            "default": "#f3f1ee"
+          },
+          {
+            "id": "bgBottom",
+            "label": "Backdrop bottom",
+            "type": "color",
+            "default": "#e3ded7"
+          },
+          {
+            "id": "textColor",
+            "label": "Text colour",
+            "type": "color",
+            "default": "#000000"
+          },
+          {
+            "id": "accentColor",
+            "label": "Accent",
+            "type": "color",
+            "default": "#ff5a1f"
+          },
+          {
+            "id": "showArrows",
+            "label": "Arrows",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "showDots",
+            "label": "Dots",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "showCounter",
+            "label": "Counter",
+            "type": "toggle",
+            "default": true
+          },
+          {
+            "id": "headingFont",
+            "label": "Heading font",
+            "type": "font",
+            "default": "Inter"
+          },
+          {
+            "id": "bodyFont",
+            "label": "Body font",
+            "type": "font",
+            "default": "Inter"
+          }
+        ]
+      }
+    ]
+  }
+}

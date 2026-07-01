@@ -1,0 +1,32 @@
+/* Product Carousel — scoped. */
+crazygl-hero[data-crazygl="product-carousel"] .pc-root { position:absolute; inset:0; overflow:hidden; touch-action:pan-y; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-stage { position:absolute; left:0; right:0; top:6%; height:62%; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-slide { position:absolute; left:50%; top:50%; width:min(46%,420px); height:100%; transform-style:preserve-3d; will-change:transform,opacity,filter; cursor:pointer; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-par { position:absolute; inset:0; transform:translate(calc(var(--px,0px) * var(--pf,1)), calc(var(--py,0px) * var(--pf,1))); transition:transform 0.12s linear; will-change:transform; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 26px 40px rgba(0,0,0,0.28)); user-select:none; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-empty { background:radial-gradient(circle at 50% 40%, #cfcac2, #b6b0a6); border-radius:18px; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-shadow { position:absolute; left:8%; right:8%; bottom:-6%; height:9%; background:radial-gradient(ellipse at center, rgba(0,0,0,0.28), transparent 70%); }
+crazygl-hero[data-crazygl="product-carousel"] .pc-copy { position:absolute; left:0; right:0; bottom:clamp(2.2rem,8vh,5rem); display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.6rem; padding:0 1.5rem; pointer-events:none; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-eyebrow { font-size:clamp(0.72rem,1vw,0.9rem); font-weight:700; letter-spacing:0.2em; text-transform:uppercase; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-heading { margin:0; font-size:clamp(1.8rem,4vw,3.4rem); font-weight:700; line-height:1.04; letter-spacing:-0.02em; }
+crazygl-hero[data-crazygl="product-carousel"] .pc-sub { margin:0; max-width:34rem; font-size:clamp(0.95rem,1.3vw,1.15rem); line-height:1.5; opacity:0.72; }
+/* text transitions (replay via key) */
+crazygl-hero[data-crazygl="product-carousel"] .pc-copy > * { animation-duration:var(--pc-dur); animation-fill-mode:both; animation-timing-function:var(--pc-ease); }
+crazygl-hero[data-crazygl="product-carousel"] .pc-copy > *:nth-child(1){animation-delay:0.02s;} .pc-copy > *:nth-child(2){animation-delay:0.1s;} .pc-copy > *:nth-child(3){animation-delay:0.18s;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-root[data-txt="fade"] .pc-copy > *{animation-name:pc-fade;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-root[data-txt="up"] .pc-copy > *{animation-name:pc-up;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-root[data-txt="clip"] .pc-copy > *{animation-name:pc-clip;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-root[data-txt="blur"] .pc-copy > *{animation-name:pc-blur;}
+@keyframes pc-fade{from{opacity:0}to{opacity:1}}
+@keyframes pc-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pc-clip{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes pc-blur{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+/* controls */
+crazygl-hero[data-crazygl="product-carousel"] .pc-counter{position:absolute;top:clamp(1.4rem,4vh,2.2rem);right:clamp(1.6rem,4vw,3rem);font-size:clamp(0.95rem,1.3vw,1.2rem);font-weight:700;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-counter span{opacity:0.5;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-arrow{position:absolute;top:37%;transform:translateY(-50%);z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,0.14);background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);color:#111;font-size:1.6rem;line-height:0;cursor:pointer;transition:transform 0.2s,background 0.2s;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-arrow:hover{background:#fff;transform:translateY(-50%) scale(1.07);}
+crazygl-hero[data-crazygl="product-carousel"] .pc-prev{left:clamp(1rem,3vw,2.4rem);} .pc-next{right:clamp(1rem,3vw,2.4rem);}
+crazygl-hero[data-crazygl="product-carousel"] .pc-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(0.8rem,3vh,1.5rem);display:flex;gap:0.5rem;z-index:30;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-dot{width:8px;height:8px;border-radius:50%;border:none;background:rgba(0,0,0,0.25);cursor:pointer;transition:transform 0.2s,background 0.2s;}
+crazygl-hero[data-crazygl="product-carousel"] .pc-dot.is-on{background:var(--pc-accent,#111);transform:scale(1.4);}
